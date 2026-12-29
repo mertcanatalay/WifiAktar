@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "WifiAktar",
+    "slug": "wifi-aktar",
+    "scheme": "wifiaktar",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.wifiaktar.app",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "Dosyaları aynı Wi-Fi ağındaki bilgisayarınla doğrudan aktarmak için gerekir.",
+        "NSAppTransportSecurity": { "NSAllowsArbitraryLoads": true, "NSAllowsLocalNetworking": true }
+      }
+    },
+    "android": {
+      "package": "com.wifiaktar.app",
+      "adaptiveIcon": { "backgroundColor": "#00695F", "foregroundImage": "./assets/android-icon-foreground.png" }
+    },
+    "plugins": [
+      ["expo-camera", {
+        "cameraPermission": "Bilgisayardaki QR kodu okutmak için kamera gerekir.",
+        "microphonePermission": false,
+        "recordAudioAndroid": false
+      }],
+      ["expo-media-library", {
+        "photosPermission": "Gelen fotoğraf ve videoları galeriye kaydetmek için gerekir.",
+        "savePhotosPermission": "Gelen fotoğraf ve videoları galeriye kaydetmek için gerekir."
+      }],
+      ["expo-image-picker", {
+        "photosPermission": "Göndereceğin fotoğraf ve videoları seçmek için gerekir.",
+        "cameraPermission": false,
+        "microphonePermission": false
+      }],
+      ["expo-file-system", { "supportsOpeningDocumentsInPlace": true, "enableFileSharing": true }],
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }],
+      "expo-secure-store",
+      "expo-sharing"
+    ]
+  }
+}

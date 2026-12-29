@@ -1,0 +1,15 @@
+{
+  "name": "wifi-aktar",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "desktop": "npm start -w desktop",
+    "mobile": "npm start -w mobile",
+    "test": "npm test -w desktop",
+    "typecheck": "npm run typecheck -w desktop && npm run typecheck -w mobile"
+  }
+}

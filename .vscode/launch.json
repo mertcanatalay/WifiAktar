@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "WifiAktar (bilgisayar + mobil)",
+      "configurations": ["Bilgisayar", "Mobil"],
+      "stopAll": true,
+      "presentation": { "group": "1", "order": 1 }
+    }
+  ],
+  "configurations": [
+    {
+      "name": "Bilgisayar",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/apps/desktop",
+      "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron",
+      "windows": { "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron.cmd" },
+      "args": ["."],
+      "outFiles": ["${workspaceFolder}/apps/desktop/dist/**/*.cjs"],
+      "preLaunchTask": "Masaüstünü derle",
+      "presentation": { "group": "2", "order": 1 }
+    },
+    {
+      "name": "Mobil",
+      "type": "node-terminal",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "command": "npm run mobile",
+      "presentation": { "group": "2", "order": 2 }
+    }
+  ]
+}

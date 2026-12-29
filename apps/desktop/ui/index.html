@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:">
+  <title>WifiAktar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="side" hidden>
+    <h2>Telefonlar</h2>
+    <ul id="devices"></ul>
+    <button id="add">Telefon ekle</button>
+    <div class="folder">
+      <h2>Gelenlerin yeri</h2>
+      <p id="folder"></p>
+      <button id="open-folder" class="quiet">Aç</button>
+      <button id="choose-folder" class="quiet">Değiştir</button>
+    </div>
+  </aside>
+
+  <main>
+    <section id="pairing" hidden>
+      <img id="qr" alt="Eşleşme QR kodu" width="240" height="240">
+      <div>
+        <h1>Telefonunu bağla</h1>
+        <ol>
+          <li>Telefonunu bu bilgisayarla aynı Wi-Fi ağına bağla.</li>
+          <li>Telefonda WifiAktar uygulamasını aç.</li>
+          <li>Bu kodu okut.</li>
+        </ol>
+        <p id="network"></p>
+        <button id="copy" class="quiet">Kodu bağlantı olarak kopyala</button>
+        <button id="back" class="quiet">Geri dön</button>
+      </div>
+    </section>
+
+    <section id="work" hidden>
+      <div id="drop">
+        <p id="drop-title"></p>
+        <button id="pick" class="primary">Dosya seç</button>
+      </div>
+      <header>
+        <h2>Aktarımlar</h2>
+        <button id="clear" class="quiet">Bitenleri temizle</button>
+      </header>
+      <p id="empty">Henüz aktarım yok. Telefondan gönderdiklerin de burada görünür.</p>
+      <ul id="transfers"></ul>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+
+  <template id="row">
+    <li class="row">
+      <span class="dir" role="img"></span>
+      <div class="info">
+        <p class="name"></p>
+        <p class="meta"><span class="phone"></span><span class="status"></span></p>
+        <progress max="100"></progress>
+      </div>
+      <button class="quiet cancel">İptal</button>
+      <button class="quiet reveal">Klasörde göster</button>
+    </li>
+  </template>
+  <script src="renderer.js"></script>
+</body>
+</html>

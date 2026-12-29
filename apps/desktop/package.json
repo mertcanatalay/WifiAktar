@@ -1,0 +1,25 @@
+{
+  "name": "desktop",
+  "productName": "WifiAktar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "test": "node --test test/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@wifi-aktar/shared": "*",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "@types/qrcode": "^1.5.5",
+    "electron": "45.8.2",
+    "esbuild": "^0.28.2",
+    "typescript": "~6.0.3"
+  }
+}
