@@ -6,8 +6,8 @@
   "type": "module",
   "main": "dist/main.cjs",
   "scripts": {
-    "build": "node build.mjs",
-    "start": "node build.mjs && electron .",
+    "build": "node build.mjs && node dev-app.mjs",
+    "start": "node build.mjs && node start.mjs",
     "test": "node --test test/",
     "typecheck": "tsc --noEmit"
   },

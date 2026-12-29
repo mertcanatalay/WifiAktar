@@ -10,3 +10,4 @@ await Promise.all([
   build({ ...common, platform: 'browser', format: 'iife', entryPoints: ['src/renderer.ts'], outfile: 'dist/renderer.js' }),
 ]);
 cpSync('ui', 'dist', { recursive: true });
+cpSync('assets/icon.png', 'dist/icon.png');

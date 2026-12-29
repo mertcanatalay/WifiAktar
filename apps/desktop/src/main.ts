@@ -113,6 +113,7 @@ else {
     wire();
     win = new BrowserWindow({
       width: 980, height: 700, minWidth: 720, minHeight: 520, title: 'WifiAktar', show: false,
+      icon: path.join(__dirname, 'icon.png'),
       webPreferences: { preload: path.join(__dirname, 'preload.cjs') },
     });
     win.setMenuBarVisibility(false);
@@ -140,6 +141,8 @@ else {
     if (stopped || !hub) return;
     e.preventDefault();
     stopped = true;
-    void hub.stop().finally(() => app.quit());
+    // Engellenen bir kapanıştan sonra app.quit() her zaman sonuç vermiyor; doğrudan çık.
+    const force = setTimeout(() => app.exit(0), 3000);
+    void hub.stop().finally(() => { clearTimeout(force); app.exit(0); });
   });
 }
